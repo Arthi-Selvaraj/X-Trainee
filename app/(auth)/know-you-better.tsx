@@ -94,29 +94,33 @@ const styles = StyleSheet.create({
   subtitle: {
     fontSize: 16,
     textAlign: 'center',
-    marginBottom: 20,
+    marginBottom: 30,
     fontFamily: 'OpenSans-Regular',
+    
     
   },
   helperText: {
     fontSize: 16,
     textAlign: 'center',
-    fontFamily: 'OpenSans-SemiBold',
+    fontFamily: 'OpenSans-regular',
     marginBottom: 24,
+     color: '#00BFFF',
+     
   },
-  bullets: {
-    marginBottom: 30,
-  },
-  bulletItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 12,
-  },
-  bulletIcon: {
-    width: 20,
-    height: 20,
-    marginRight: 10,
-  },
+ bullets: {
+  marginBottom: 30,
+  alignItems: 'center',   
+},
+bulletItem: {
+  flexDirection: 'row',
+  alignItems: 'center',
+  marginBottom: 12,
+},
+ bulletIcon: {
+  width: 20,
+  height: 20,
+  marginRight: 10,
+},
   bulletText: {
     fontSize: 16,
     fontFamily: 'OpenSans-Regular',
