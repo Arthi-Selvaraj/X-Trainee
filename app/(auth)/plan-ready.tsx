@@ -1,36 +1,164 @@
-import React, { useState, useEffect } from "react";
-import { View, Text, TouchableOpacity, Image, StyleSheet } from "react-native";
+import React, { useState, useEffect, useMemo } from "react";
+import { View, Text, TouchableOpacity, Image, StyleSheet, useColorScheme, StatusBar } from "react-native";
 import { useRouter } from "expo-router";
 import Svg, { Circle } from "react-native-svg";
 
+// ---- Theme typings that fix TS(2345) ----
+type Theme = {
+  bg: string;
+  card: string;
+  text: string;
+  textSecondary: string;
+  border: string;
+  primary: string;
+  ringBg: string;
+  link: string;
+};
+
+const Palettes: Record<"light" | "dark", Theme> = {
+  light: {
+    bg: "#F6F7F9",
+    card: "#FFFFFF",
+    text: "#111111",
+    textSecondary: "#4F4F4F",
+    border: "#E6E6E6",
+    primary: "#11A8FD",
+    ringBg: "#E8EDF2",
+    link: "#2C2C2C",
+  },
+  dark: {
+    bg: "#0B0B0B",
+    card: "#161616",
+    text: "#FFFFFF",
+    textSecondary: "#BDBDBD",
+    border: "#2B2B2B",
+    primary: "#11A8FD",
+    ringBg: "#242A30",
+    link: "#DEDEDE",
+  },
+};
+
+const createStyles = (T: Theme) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      alignItems: "center",
+      backgroundColor: T.bg,
+      padding: 20,
+    },
+    title: {
+      fontSize: 26,
+      fontFamily: "Montserrat-SemiBold",
+      marginTop: 70,
+      textAlign: "center",
+      color: T.text,
+    },
+    subtitle: {
+      fontSize: 16,
+      color: T.textSecondary,
+      textAlign: "center",
+      marginVertical: 10,
+      fontFamily: "OpenSans-Regular",
+    },
+    card: {
+      flexDirection: "row",
+      backgroundColor: T.primary,
+      borderRadius: 12,
+      padding: 15,
+      marginTop: 20,
+      alignItems: "center",
+      gap: 12,
+      shadowColor: "#000",
+      shadowOpacity: 0.08,
+      shadowRadius: 8,
+      elevation: 2,
+    },
+    cardTitle: {
+      fontSize: 18,
+      fontFamily: "Montserrat-SemiBold",
+      color: "#fff",
+      marginBottom: 8,
+    },
+    cardDesc: {
+      fontSize: 14,
+      color: "#fff",
+      marginBottom: 10,
+      fontFamily: "OpenSans-Regular",
+      opacity: 0.95,
+    },
+    cardImg: {
+      width: 100,
+      height: 100,
+      borderRadius: 10,
+      borderWidth: 1,
+      borderColor: "rgba(255,255,255,0.4)",
+    },
+    joinBtn: {
+      backgroundColor: "#fff",
+      paddingVertical: 6,
+      paddingHorizontal: 14,
+      borderRadius: 6,
+      alignSelf: "flex-start",
+    },
+    joinText: { color: T.primary, fontFamily: "Montserrat-SemiBold" },
+
+    progressWrapper: {
+      marginVertical: 40,
+      justifyContent: "center",
+      alignItems: "center",
+    },
+    percent: {
+      position: "absolute",
+      fontSize: 22,
+      fontFamily: "Montserrat-SemiBold",
+      color: T.primary,
+      textAlign: "center",
+    },
+
+    startBtn: {
+      backgroundColor: T.primary,
+      paddingVertical: 12,
+      paddingHorizontal: 120,
+      borderRadius: 8,
+      marginBottom: 15,
+      marginTop: 10,
+    },
+    startText: { color: "#fff", fontSize: 18, fontFamily: "Montserrat-SemiBold" },
+    link: { fontSize: 16, color: T.link, fontFamily: "OpenSans-Regular" },
+  });
+
 export default function PlanReadyScreen() {
   const router = useRouter();
-  const [progress, setProgress] = useState(0);
-  const targetProgress = 26; // your target progress %
+  const scheme = useColorScheme();
+  const T = Palettes[scheme === "dark" ? "dark" : "light"];
+  const styles = useMemo(() => createStyles(T), [T]);
 
-  // Animate the progress circle
+  const [progress, setProgress] = useState(0);
+  const targetProgress = 26;
+
   useEffect(() => {
     let current = 0;
-    const interval = setInterval(() => {
+    const id = setInterval(() => {
       current += 1;
       if (current > targetProgress) {
-        clearInterval(interval);
+        clearInterval(id);
       } else {
         setProgress(current);
       }
     }, 30);
-    return () => clearInterval(interval);
+    return () => clearInterval(id);
   }, []);
 
-  const size = 160; // bigger circle
+  const size = 160;
   const strokeWidth = 12;
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
-  const strokeDashoffset =
-    circumference - (circumference * progress) / 100;
+  const strokeDashoffset = circumference - (circumference * progress) / 100;
 
   return (
     <View style={styles.container}>
+      <StatusBar barStyle={scheme === "dark" ? "light-content" : "dark-content"} />
+
       <Text style={styles.title}>Your Plan is ready!</Text>
       <Text style={styles.subtitle}>
         We have selected this plan that suits you {"\n"} best
@@ -44,7 +172,11 @@ export default function PlanReadyScreen() {
             Start your body-toning journey to target all muscle groups and build
             your dream body in 4 weeks!
           </Text>
-          <TouchableOpacity style={styles.joinBtn}>
+          <TouchableOpacity
+            style={styles.joinBtn}
+            activeOpacity={0.9}
+            onPress={() => router.push({ pathname: "/focus/[id]", params: { id: "full" } })}
+          >
             <Text style={styles.joinText}>Join Now</Text>
           </TouchableOpacity>
         </View>
@@ -61,7 +193,7 @@ export default function PlanReadyScreen() {
       <View style={styles.progressWrapper}>
         <Svg width={size} height={size}>
           <Circle
-            stroke="#eee"
+            stroke={T.ringBg}
             fill="none"
             cx={size / 2}
             cy={size / 2}
@@ -69,7 +201,7 @@ export default function PlanReadyScreen() {
             strokeWidth={strokeWidth}
           />
           <Circle
-            stroke="#00BFFF"
+            stroke={T.primary}
             fill="none"
             cx={size / 2}
             cy={size / 2}
@@ -87,65 +219,14 @@ export default function PlanReadyScreen() {
       <TouchableOpacity
         style={styles.startBtn}
         onPress={() => router.push("/(tabs)")}
+        activeOpacity={0.9}
       >
         <Text style={styles.startText}>Start Now</Text>
       </TouchableOpacity>
 
-<TouchableOpacity onPress={() => router.push("/(tabs)")}>
-  <Text style={styles.link}>Go to Homepage</Text>
-</TouchableOpacity>
-
-
+      <TouchableOpacity onPress={() => router.push("/(tabs)")} activeOpacity={0.8}>
+        <Text style={styles.link}>Go to Homepage</Text>
+      </TouchableOpacity>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: "center", backgroundColor: "#fff", padding: 20 },
-  title: { fontSize: 26, fontFamily: "Montserrat-SemiBold", marginTop: 70, textAlign: "center" },
-  subtitle: { fontSize: 16, color: "#000", textAlign: "center", marginVertical: 10, fontFamily: "OpenSans-Regular" },
-  card: {
-    flexDirection: "row",
-    backgroundColor: "#00BFFF",
-    borderRadius: 12,
-    padding: 15,
-    marginTop: 20,
-    alignItems: "center",
-  },
-  cardTitle: { fontSize: 18, fontFamily: "Montserrat-SemiBold", color: "#fff", marginBottom: 8 },
-  cardDesc: { fontSize: 14, color: "#fff", marginBottom: 10, fontFamily: "OpenSans-Regular" },
-  cardImg: { width: 100, height: 100, borderRadius: 10 },
-  joinBtn: {
-    backgroundColor: "#fff",
-    paddingVertical: 6,
-    paddingHorizontal: 14,
-    borderRadius: 6,
-    alignSelf: "flex-start",
-  },
-  joinText: { color: "#00BFFF", fontFamily: "Montserrat-SemiBold" },
-
-  // Progress styles
-  progressWrapper: {
-    marginVertical: 40,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  percent: {
-    position: "absolute",
-    fontSize: 22,
-    fontFamily: "Montserrat-SemiBold",
-    color: "#00BFFF",
-    textAlign: "center",
-  },
-
-  startBtn: {
-    backgroundColor: "#00BFFF",
-    paddingVertical: 12,
-    paddingHorizontal: 120,
-    borderRadius: 5,
-    marginBottom: 15,
-    marginTop: 10,
-  },
-  startText: { color: "#fff", fontSize: 18, fontFamily: "Montserrat-SemiBold" },
-  link: { fontSize: 16, color: "#333", fontFamily: "OpenSans-Regular" },
-});

@@ -1,95 +1,112 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from "react";
 import {
   View,
   Text,
   TextInput,
-  Image,            // <--- ADD THIS
+  Image,
   StyleSheet,
   ScrollView,
   TouchableOpacity,
-  Switch,
   StatusBar,
   useColorScheme,
-} from 'react-native';
-
+} from "react-native";
 
 const Colors = {
   light: {
-    background: '#FFFFFF',
-    cardBackground: '#FFFFFF',
-    text: '#000000',
-    textSecondary: '#666666',
-    primary: '#00BFFF',
-    inputBackground: '#F5F5F5',
-    inputBorder: '#E0E0E0',
-    shadow: 'rgba(0,0,0,0.1)',
+    background: "#FFFFFF",
+    cardBackground: "#FFFFFF",
+    text: "#000000",
+    textSecondary: "#666666",
+    primary: "#00BFFF",
+    inputBackground: "#F5F5F5",
+    inputBorder: "#E0E0E0",
+    shadow: "rgba(0,0,0,0.1)",
   },
   dark: {
-    background: '#000000',
-    cardBackground: '#1A1A1A',
-    text: '#FFFFFF',
-    textSecondary: '#AAAAAA',
-    primary: '#00BFFF',
-    inputBackground: '#2A2A2A',
-    inputBorder: '#333333',
-    shadow: 'rgba(255,255,255,0.1)',
-  }
+    background: "#000000",
+    cardBackground: "#1A1A1A",
+    text: "#FFFFFF",
+    textSecondary: "#AAAAAA",
+    primary: "#00BFFF",
+    inputBackground: "#2A2A2A",
+    inputBorder: "#333333",
+    shadow: "rgba(255,255,255,0.1)",
+  },
 };
 
 export default function FitnessHome() {
-  const systemColorScheme = useColorScheme();
-  const [isDarkMode, setIsDarkMode] = useState(systemColorScheme === 'dark');
-  const [searchText, setSearchText] = useState('');
-  const [activeTab, setActiveTab] = useState('Beginner');
+  // Follow device theme (like your OTP example)
+  const colorScheme = useColorScheme();
+  const isDarkMode = colorScheme === "dark";
 
-  const theme = Colors[isDarkMode ? 'dark' : 'light'];
+  const [searchText, setSearchText] = useState("");
+  const [activeTab, setActiveTab] = useState("Beginner");
 
-  const weekDays = [
-    { day: 14, active: false },
-    { day: 15, active: false },
-    { day: 16, active: false },
-    { day: 17, active: true },
-    { day: 18, active: false },
-    { day: 19, active: false },
-    { day: 20, active: false },
-  ];
+  const theme = Colors[isDarkMode ? "dark" : "light"];
 
-  const workoutCategories = ['Beginner', 'Intermediate', 'Advanced'];
-  
+  const appIcon = isDarkMode
+    ? require("../../assets/images/app-icon-dark.png") // <-- add this asset
+    : require("../../assets/images/app-icon.png");
+
+  // If your PNGs are single-color, you can tint them to match theme
+  const searchIconSource = require("../../assets/images/search.png");
+  const micIconSource = require("../../assets/images/mic.png");
+
+  const weekDays = useMemo(
+    () => [
+      { day: 14, active: false },
+      { day: 15, active: false },
+      { day: 16, active: false },
+      { day: 17, active: true },
+      { day: 18, active: false },
+      { day: 19, active: false },
+      { day: 20, active: false },
+    ],
+    []
+  );
+
+  const workoutCategories = ["Beginner", "Intermediate", "Advanced"];
+
   const workouts = [
     {
-      title: 'Full Body',
-      duration: '25 mins',
-      exercises: '25 Exercise',
+      title: "Full Body",
+      duration: "25 mins",
+      exercises: "25 Exercise",
+      img: require("../../assets/images/workout-full-body.png"),
     },
     {
-      title: 'Chest',
-      duration: '30 mins',
-      exercises: '20 Exercise',
+      title: "Chest",
+      duration: "30 mins",
+      exercises: "20 Exercise",
+      img: require("../../assets/images/workout-chest.png"),
     },
   ];
 
   const justForYouWorkouts = [
     {
-      title: 'Arm Building Circuit',
-      duration: '8 mins',
-      level: 'Intermediate',
+      title: "Arm Building Circuit",
+      duration: "8 mins",
+      level: "Intermediate",
+      img: require("../../assets/images/jf-arms.png"),
     },
     {
-      title: '7 Min Leg Workout',
-      duration: '7 mins',
-      level: 'Beginner',
+      title: "7 Min Leg Workout",
+      duration: "7 mins",
+      level: "Beginner",
+      img: require("../../assets/images/jf-legs.png"),
     },
   ];
 
   const stretchWorkouts = [
     {
-      title: 'Jumping Jacks',
-      reps: '×30 reps',
+      title: "Jumping Jacks",
+      reps: "×30 reps",
+      img: require("../../assets/images/stretch-jumping.png"),
     },
     {
-      title: 'High Knees',
-      reps: '×30 reps',
+      title: "High Knees",
+      reps: "×30 reps",
+      img: require("../../assets/images/stretch-knees.jpg"),
     },
   ];
 
@@ -99,94 +116,63 @@ export default function FitnessHome() {
       backgroundColor: theme.background,
     },
     header: {
-      flexDirection: 'row',
-      justifyContent: 'space-between',
-      alignItems: 'center',
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
       paddingHorizontal: 20,
       paddingTop: 50,
       paddingBottom: 20,
     },
-    logo: {
-      flexDirection: 'row',
-      alignItems: 'center',
-    },
-    logoIcon: {
-      fontSize: 24,
-      color: theme.primary,
-      marginRight: 5,
-    },
-    logoText: {
-      fontSize: 24,
-      fontWeight: '700',
-      color: theme.text,
-      fontFamily: 'Montserrat-Bold',
-    },
+    logo: { flexDirection: "row", alignItems: "center" },
+    logoIcon: { marginRight: 6, },
+
     proButton: {
       backgroundColor: theme.primary,
-      flexDirection: 'row',
-      alignItems: 'center',
+      flexDirection: "row",
+      alignItems: "center",
       paddingHorizontal: 16,
       paddingVertical: 8,
       borderRadius: 20,
     },
-    proIcon: {
-      fontSize: 16,
-      marginRight: 5,
-    },
-    proText: {
-      color: '#FFFFFF',
-      fontWeight: '600',
-      fontFamily: 'OpenSans-SemiBold',
-    },
-    themeToggle: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'center',
-      marginBottom: 20,
-      paddingHorizontal: 20,
-      display: 'none',
-    },
-    themeText: {
-      color: theme.text,
-      marginHorizontal: 10,
-      fontFamily: 'OpenSans-Regular',
-      display: 'none',
-    },
-   searchContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderRadius: 12,
-    paddingHorizontal: 10,
-    height: 45,
-  },
-    searchInput: {
+    proIconImage: { width: 20, height: 20, marginRight: 6 },
+    proText: { color: "#FFFFFF", fontWeight: "600", fontFamily: "OpenSans-SemiBold" },
+
+    searchContainer: {
+      flexDirection: "row",
+      alignItems: "center",
       backgroundColor: theme.inputBackground,
-      borderRadius: 25,
-      paddingHorizontal: 30,
-      paddingVertical: 12,
-      fontSize: 16,
-      color: theme.text,
       borderWidth: 1,
       borderColor: theme.inputBorder,
-      fontFamily: 'OpenSans-Regular',
-        flex: 1,
-   
+      borderRadius: 15,
+      height: 45,
+      paddingHorizontal: 12,
+      marginHorizontal: 20,
+      marginBottom: 16,
     },
-     searchIcon: {
-    width: 20,
-    height: 20,
-    marginRight: 8,
-    
-  },
+    searchIcon: {
+      width: 20,
+      height: 20,
+      marginRight: 8,
+      tintColor: isDarkMode ? "#AAAAAA" : "#666666",
+    },
+    micIcon: {
+      width: 20,
+      height: 20,
+      marginLeft: 8,
+      tintColor: isDarkMode ? "#DDDDDD" : "#333333",
+    },
+    searchInput: {
+      flex: 1,
+      backgroundColor: "transparent",
+      paddingVertical: 10,
+      paddingHorizontal: 8,
+      fontSize: 16,
+      color: theme.text,
+      fontFamily: "OpenSans-Regular",
+    },
 
-   micIcon: {
-    width: 20,
-    height: 20,
-    marginLeft: 8,
-  },
-    scrollContent: {
-      paddingBottom: 100,
-    },
+    scrollContent: { paddingBottom: 100 },
+
     card: {
       backgroundColor: theme.cardBackground,
       borderRadius: 16,
@@ -198,176 +184,133 @@ export default function FitnessHome() {
       shadowOpacity: 0.1,
       shadowRadius: 8,
       elevation: 4,
+      borderWidth: 1,
+      borderColor: theme.inputBorder,
     },
+
     sectionHeader: {
-      flexDirection: 'row',
-      justifyContent: 'space-between',
-      alignItems: 'center',
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
       paddingHorizontal: 20,
       marginBottom: 16,
     },
     sectionTitle: {
       fontSize: 18,
-      fontWeight: '600',
+      fontWeight: "600",
       color: theme.text,
-      fontFamily: 'Montserrat-SemiBold',
+      fontFamily: "Montserrat-SemiBold",
     },
-    viewMore: {
-      color: theme.primary,
-      fontSize: 14,
-      fontFamily: 'OpenSans-Regular',
-    },
+    viewMore: { color: theme.primary, fontSize: 14, fontFamily: "OpenSans-Regular" },
+
     goalHeader: {
-      flexDirection: 'row',
-      justifyContent: 'space-between',
-      alignItems: 'center',
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
       marginBottom: 16,
     },
     goalTitle: {
       fontSize: 18,
-      fontWeight: '600',
+      fontWeight: "600",
       color: theme.text,
-      fontFamily: 'Montserrat-SemiBold',
+      fontFamily: "Montserrat-SemiBold",
     },
     goalPercentage: {
       fontSize: 16,
       color: theme.textSecondary,
-      fontFamily: 'OpenSans-Regular',
+      fontFamily: "OpenSans-Regular",
     },
     weekDays: {
-      flexDirection: 'row',
-      justifyContent: 'space-around',
+      flexDirection: "row",
+      justifyContent: "space-around",
       marginBottom: 16,
     },
     dayCircle: {
       width: 40,
       height: 40,
       borderRadius: 20,
-      justifyContent: 'center',
-      alignItems: 'center',
-      backgroundColor: theme.inputBackground,
+      justifyContent: "center",
+      alignItems: "center",
+      borderWidth: 1,
+      borderColor: isDarkMode ? "#444" : "#D3D3D3",
+      backgroundColor: isDarkMode ? "#141414" : "#FFFFFF",
     },
     activeDayCircle: {
       backgroundColor: theme.primary,
+      borderColor: theme.primary,
     },
     dayText: {
       color: theme.text,
-      fontWeight: '600',
-      fontFamily: 'OpenSans-SemiBold',
+      fontWeight: "600",
+      fontFamily: "OpenSans-SemiBold",
     },
     activeDayText: {
-      color: '#FFFFFF',
+      color: "#FFFFFF",
     },
     stayActiveButton: {
       backgroundColor: theme.primary,
       paddingVertical: 12,
       paddingHorizontal: 24,
       borderRadius: 25,
-      alignSelf: 'center',
+      alignSelf: "center",
     },
     stayActiveText: {
-      color: '#FFFFFF',
-      fontWeight: '600',
-      fontFamily: 'OpenSans-SemiBold',
+      color: "#FFFFFF",
+      fontWeight: "600",
+      fontFamily: "OpenSans-SemiBold",
     },
+
     fullBodyCard: {
       backgroundColor: theme.primary,
       borderRadius: 16,
       padding: 20,
       marginHorizontal: 20,
       marginBottom: 24,
-      flexDirection: 'row',
-      alignItems: 'center',
-      shadowColor: 'rgba(0,0,0,0.2)',
+      flexDirection: "row",
+      alignItems: "center",
+      shadowColor: "rgba(0,0,0,0.2)",
       shadowOffset: { width: 0, height: 4 },
       shadowOpacity: 0.3,
       shadowRadius: 8,
       elevation: 6,
     },
-    fullBodyContent: {
-      flex: 1,
-      marginRight: 16,
-    },
+    fullBodyContent: { flex: 1, marginRight: 16 },
     fullBodyTitle: {
-      color: '#FFFFFF',
+      color: "#FFFFFF",
       fontSize: 20,
-      fontWeight: '700',
+      fontWeight: "700",
       marginBottom: 4,
-      fontFamily: 'Montserrat-Bold',
+      fontFamily: "Montserrat-Bold",
     },
-    fullBodySubtitle: {
-      color: '#FFFFFF',
-      fontSize: 16,
-      marginBottom: 8,
-      fontFamily: 'OpenSans-Regular',
-    },
+    fullBodySubtitle: { color: "#FFFFFF", fontSize: 16, marginBottom: 8, fontFamily: "OpenSans-Regular" },
     fullBodyDescription: {
-      color: '#FFFFFF',
+      color: "#FFFFFF",
       fontSize: 12,
       marginBottom: 16,
       opacity: 0.9,
-      fontFamily: 'OpenSans-Regular',
+      fontFamily: "OpenSans-Regular",
     },
     startNowButton: {
-      backgroundColor: '#FFFFFF',
+      backgroundColor: "#FFFFFF",
       paddingVertical: 10,
       paddingHorizontal: 20,
-      borderRadius: 20,
-      alignSelf: 'flex-start',
+      borderRadius: 5,
+      alignSelf: "flex-start",
     },
-    startNowText: {
-      color: theme.primary,
-      fontWeight: '600',
-      fontFamily: 'OpenSans-SemiBold',
-    },
-    fullBodyImagePlaceholder: {
-      width: 80,
-      height: 80,
-      backgroundColor: 'rgba(255,255,255,0.2)',
-      borderRadius: 8,
-      justifyContent: 'center',
-      alignItems: 'center',
-    },
-    fullBodyImageText: {
-      color: '#FFFFFF',
-      fontSize: 12,
-      fontFamily: 'OpenSans-Regular',
-    },
-    todaySessionRow: {
-      flexDirection: 'row',
-      marginBottom: 12,
-    },
+    startNowText: { color: theme.primary, fontWeight: "600", fontFamily: "OpenSans-SemiBold" },
+    fullBodyImage: { width: 100, height: 80, borderRadius: 8 },
+
+    todaySessionRow: { flexDirection: "row", marginBottom: 12 },
     sessionLabel: {
       color: theme.primary,
       fontSize: 16,
-      fontWeight: '600',
-      width: '40%',
-      fontFamily: 'OpenSans-SemiBold',
+      fontWeight: "600",
+      width: "40%",
+      fontFamily: "OpenSans-SemiBold",
     },
-    sessionValue: {
-      color: theme.text,
-      fontSize: 16,
-      flex: 1,
-      fontFamily: 'OpenSans-Regular',
-    },
-    startButton: {
-      backgroundColor: theme.primary,
-      paddingVertical: 12,
-      paddingHorizontal: 32,
-      borderRadius: 25,
-      alignSelf: 'flex-start',
-      marginTop: 16,
-    },
-    startButtonText: {
-      color: '#FFFFFF',
-      fontWeight: '600',
-      fontFamily: 'OpenSans-SemiBold',
-    },
-    categoryTabs: {
-      flexDirection: 'row',
-      paddingHorizontal: 20,
-      marginBottom: 16,
-    },
+    sessionValue: { color: theme.text, fontSize: 16, flex: 1, fontFamily: "OpenSans-Regular" },
+
+    categoryTabs: { flexDirection: "row", paddingHorizontal: 20, marginBottom: 16 },
     categoryTab: {
       paddingVertical: 10,
       paddingHorizontal: 20,
@@ -375,22 +318,11 @@ export default function FitnessHome() {
       marginRight: 12,
       backgroundColor: theme.inputBackground,
     },
-    activeCategoryTab: {
-      backgroundColor: theme.primary,
-    },
-    categoryTabText: {
-      color: theme.textSecondary,
-      fontWeight: '500',
-      fontFamily: 'OpenSans-Medium',
-    },
-    activeCategoryTabText: {
-      color: '#FFFFFF',
-    },
-    workoutGrid: {
-      flexDirection: 'row',
-      paddingHorizontal: 20,
-      gap: 12,
-    },
+    activeCategoryTab: { backgroundColor: theme.primary },
+    categoryTabText: { color: theme.textSecondary, fontWeight: "500", fontFamily: "OpenSans-Medium" },
+    activeCategoryTabText: { color: "#FFFFFF" },
+
+    workoutGrid: { flexDirection: "row", paddingHorizontal: 20, gap: 12 },
     workoutCard: {
       flex: 1,
       backgroundColor: theme.cardBackground,
@@ -401,44 +333,31 @@ export default function FitnessHome() {
       shadowOpacity: 0.1,
       shadowRadius: 4,
       elevation: 2,
-      alignItems: 'center',
+      alignItems: "center",
+      borderWidth: 1,
+      borderColor: theme.inputBorder,
     },
-    workoutImagePlaceholder: {
-      width: '100%',
-      height: 80,
-      backgroundColor: theme.inputBackground,
-      borderRadius: 12,
-      justifyContent: 'center',
-      alignItems: 'center',
-      marginBottom: 12,
-    },
-    workoutImageText: {
-      fontSize: 24,
-    },
+    workoutImg: { width: "100%", height: 90, borderRadius: 12, marginBottom: 12 },
     workoutTitle: {
       fontSize: 16,
-      fontWeight: '600',
+      fontWeight: "600",
       color: theme.text,
       marginBottom: 8,
-      textAlign: 'center',
-      fontFamily: 'Montserrat-SemiBold',
+      textAlign: "center",
+      fontFamily: "Montserrat-SemiBold",
     },
     workoutMeta: {
       fontSize: 12,
       color: theme.textSecondary,
-      textAlign: 'center',
-      marginBottom: 4,
-      fontFamily: 'OpenSans-Regular',
+      textAlign: "center",
+      marginBottom: 8,
+      fontFamily: "OpenSans-Regular",
     },
-    lightningIcon: {
-      color: theme.primary,
-      fontSize: 16,
-    },
-    justForYouList: {
-      paddingHorizontal: 20,
-    },
+    lightning: { width: 14, height: 14, tintColor: theme.primary },
+
+    justForYouList: { paddingHorizontal: 20 },
     justForYouItem: {
-      flexDirection: 'row',
+      flexDirection: "row",
       backgroundColor: theme.cardBackground,
       borderRadius: 16,
       padding: 16,
@@ -448,177 +367,114 @@ export default function FitnessHome() {
       shadowOpacity: 0.1,
       shadowRadius: 4,
       elevation: 2,
-      alignItems: 'center',
+      alignItems: "center",
+      borderWidth: 1,
+      borderColor: theme.inputBorder,
     },
-    justForYouImagePlaceholder: {
-      width: 60,
-      height: 60,
-      backgroundColor: theme.inputBackground,
-      borderRadius: 12,
-      justifyContent: 'center',
-      alignItems: 'center',
-      marginRight: 16,
-    },
-    justForYouContent: {
-      flex: 1,
-    },
+    jfThumb: { width: 60, height: 60, borderRadius: 12, marginRight: 16 },
+    justForYouContent: { flex: 1 },
     justForYouTitle: {
       fontSize: 16,
-      fontWeight: '600',
+      fontWeight: "600",
       color: theme.text,
       marginBottom: 4,
-      fontFamily: 'Montserrat-SemiBold',
+      fontFamily: "Montserrat-SemiBold",
     },
-    justForYouMeta: {
-      fontSize: 12,
-      color: theme.textSecondary,
-      marginBottom: 4,
-      fontFamily: 'OpenSans-Regular',
-    },
-    doubleLightning: {
-      color: theme.primary,
-      fontSize: 14,
-    },
-    stretchGrid: {
-      flexDirection: 'row',
-      paddingHorizontal: 20,
-      gap: 12,
-    },
+    justForYouMeta: { fontSize: 12, color: theme.textSecondary, marginBottom: 6, fontFamily: "OpenSans-Regular" },
+    lightningRow: { flexDirection: "row", gap: 4 },
+
+    stretchGrid: { flexDirection: "row", paddingHorizontal: 20, gap: 12 },
     stretchCard: {
       flex: 1,
       borderRadius: 16,
-      overflow: 'hidden',
+      overflow: "hidden",
       shadowColor: theme.shadow,
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.1,
       shadowRadius: 4,
       elevation: 2,
+      borderWidth: 1,
+      borderColor: theme.inputBorder,
+      backgroundColor: theme.cardBackground,
     },
-    stretchImagePlaceholder: {
-      height: 100,
-      justifyContent: 'flex-end',
-      alignItems: 'flex-start',
-      padding: 12,
-    },
-    stretchJumping: {
-      backgroundColor: '#4CAF50',
-    },
-    stretchKnees: {
-      backgroundColor: '#FF9800',
-    },
+    stretchImage: { height: 120, width: "100%" },
+    stretchOverlay: { position: "absolute", left: 12, bottom: 10 },
     stretchTitle: {
-      color: '#FFFFFF',
+      color: "#FFFFFF",
       fontSize: 14,
-      fontWeight: '600',
-      textShadowColor: 'rgba(0,0,0,0.7)',
+      fontWeight: "600",
+      textShadowColor: "rgba(0,0,0,0.7)",
       textShadowOffset: { width: 0, height: 1 },
       textShadowRadius: 2,
-      fontFamily: 'Montserrat-SemiBold',
+      fontFamily: "Montserrat-SemiBold",
     },
     stretchReps: {
-      color: '#FFFFFF',
+      color: "#FFFFFF",
       fontSize: 12,
-      textShadowColor: 'rgba(0,0,0,0.7)',
+      textShadowColor: "rgba(0,0,0,0.7)",
       textShadowOffset: { width: 0, height: 1 },
       textShadowRadius: 2,
-      fontFamily: 'OpenSans-Regular',
+      fontFamily: "OpenSans-Regular",
     },
+
     exploreMore: {
       backgroundColor: theme.text,
       borderRadius: 16,
       padding: 20,
       marginHorizontal: 20,
-      marginBottom: 24,
-      flexDirection: 'row',
-      justifyContent: 'space-between',
-      alignItems: 'center',
+      marginTop: 14,
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
     },
-    exploreContent: {
-      flex: 1,
-    },
+    exploreContent: { flex: 1 },
     exploreTitle: {
       color: theme.background,
       fontSize: 18,
-      fontWeight: '700',
+      fontWeight: "700",
       marginBottom: 4,
-      fontFamily: 'Montserrat-Bold',
+      fontFamily: "Montserrat-Bold",
     },
     exploreSubtitle: {
       color: theme.background,
       fontSize: 12,
       opacity: 0.8,
-      fontFamily: 'OpenSans-Regular',
+      fontFamily: "OpenSans-Regular",
     },
-    exploreButton: {
-      backgroundColor: theme.background,
-      paddingVertical: 8,
-      paddingHorizontal: 16,
-      borderRadius: 20,
-    },
-    exploreButtonText: {
-      color: theme.text,
-      fontWeight: '600',
-      fontFamily: 'OpenSans-SemiBold',
-    },
-
-     proIconImage: {
-    width: 20,
-    height: 20,
-    marginRight: 6, // space between icon and text
-  },
-
-  
-  
+    exploreButton: { backgroundColor: theme.background, paddingVertical: 8, paddingHorizontal: 16, borderRadius: 20 },
+    exploreButtonText: { color: theme.text, fontWeight: "600", fontFamily: "OpenSans-SemiBold" },
   });
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-     <View style={styles.header}>
-  {/* Left logo + app name */}
-  <View style={styles.logo}>
-    <Image
-      source={require('../../assets/images/app-icon.png')}
-      style={styles.logoIcon}
-      resizeMode="contain"
-    />
-  </View>
-  <TouchableOpacity style={styles.proButton}>
-    <Image
-      source={require('../../assets/images/crown.png')}
-      style={styles.proIconImage} 
-      resizeMode="contain"
-    />
-    <Text style={styles.proText}>Pro</Text>
-  </TouchableOpacity>
-</View>
+      <StatusBar barStyle={isDarkMode ? "light-content" : "dark-content"} />
+
+      {/* Header */}
+      <View style={styles.header}>
+        <View style={styles.logo}>
+          <Image source={appIcon} style={styles.logoIcon} resizeMode="contain" />
+        </View>
+
+        <TouchableOpacity style={styles.proButton}>
+          <Image source={require("../../assets/images/crown.png")} style={styles.proIconImage} resizeMode="contain" />
+          <Text style={styles.proText}>Pro</Text>
+        </TouchableOpacity>
+      </View>
+
       {/* Search */}
       <View style={styles.searchContainer}>
-  {/* Search Icon */}
-  <Image
-    source={require('../../assets/images/search.png')}
-    style={styles.searchIcon}
-    resizeMode="contain"
-  />
-
-  {/* TextInput */}
-  <TextInput
-    style={styles.searchInput}
-    placeholder="Search Workouts, Plans"
-    placeholderTextColor="#888"
-    value={searchText}
-    onChangeText={setSearchText}
-  />
-
-  {/* Microphone Icon */}
-  <TouchableOpacity onPress={() => console.log('Mic clicked')}>
-    <Image
-      source={require('../../assets/images/mic.png')}
-      style={styles.micIcon}
-      resizeMode="contain"
-    />
-  </TouchableOpacity>
-</View>
+        <Image source={searchIconSource} style={styles.searchIcon} resizeMode="contain" />
+        <TextInput
+          style={styles.searchInput}
+          placeholder="Search Workouts, Plans"
+          placeholderTextColor={isDarkMode ? "#9A9A9A" : "#888"}
+          value={searchText}
+          onChangeText={setSearchText}
+        />
+        <TouchableOpacity onPress={() => {}}>
+          <Image source={micIconSource} style={styles.micIcon} resizeMode="contain" />
+        </TouchableOpacity>
+      </View>
 
       <ScrollView style={styles.scrollContent} showsVerticalScrollIndicator={false}>
         {/* Weekly Goal */}
@@ -627,38 +483,37 @@ export default function FitnessHome() {
             <Text style={styles.goalTitle}>Weekly Goal</Text>
             <Text style={styles.goalPercentage}>0%</Text>
           </View>
+
           <View style={styles.weekDays}>
-            {weekDays.map((day, index) => (
-              <TouchableOpacity 
-                key={index}
+            {weekDays.map((day) => (
+              <TouchableOpacity
+                key={day.day}
                 style={[styles.dayCircle, day.active && styles.activeDayCircle]}
               >
-                <Text style={[styles.dayText, day.active && styles.activeDayText]}>
-                  {day.day}
-                </Text>
+                <Text style={[styles.dayText, day.active && styles.activeDayText]}>{day.day}</Text>
               </TouchableOpacity>
             ))}
           </View>
+
           <TouchableOpacity style={styles.stayActiveButton}>
             <Text style={styles.stayActiveText}>Stay Active Today</Text>
           </TouchableOpacity>
         </View>
 
-        {/* Full Body Challenge */}
+        {/* Full Body Feature */}
         <TouchableOpacity style={styles.fullBodyCard}>
           <View style={styles.fullBodyContent}>
             <Text style={styles.fullBodyTitle}>FULL BODY</Text>
             <Text style={styles.fullBodySubtitle}>24/7 Fitness Challenge</Text>
             <Text style={styles.fullBodyDescription}>
-              Start your body building journey by target all muscle groups and build your dream physique with our dynamic workout routine.
+              Start your body building journey to target all muscle groups and build your dream
+              body in 4 weeks.
             </Text>
             <TouchableOpacity style={styles.startNowButton}>
               <Text style={styles.startNowText}>Start Now</Text>
             </TouchableOpacity>
           </View>
-          <View style={styles.fullBodyImagePlaceholder}>
-            <Text style={styles.fullBodyImageText}>Workout Image</Text>
-          </View>
+          <Image source={require("../../assets/images/workout-full-body.png")} style={styles.fullBodyImage} />
         </TouchableOpacity>
 
         {/* Today's Session */}
@@ -676,8 +531,8 @@ export default function FitnessHome() {
             <Text style={styles.sessionLabel}>Time Duration:</Text>
             <Text style={styles.sessionValue}>45 minutes</Text>
           </View>
-          <TouchableOpacity style={styles.startButton}>
-            <Text style={styles.startButtonText}>Start Now</Text>
+          <TouchableOpacity style={styles.startNowButton}>
+            <Text style={styles.startNowText}>Start Now</Text>
           </TouchableOpacity>
         </View>
 
@@ -688,58 +543,57 @@ export default function FitnessHome() {
             <Text style={styles.viewMore}>View More →</Text>
           </TouchableOpacity>
         </View>
-        
+
         <View style={styles.categoryTabs}>
           {workoutCategories.map((category) => (
             <TouchableOpacity
               key={category}
-              style={[
-                styles.categoryTab,
-                activeTab === category && styles.activeCategoryTab
-              ]}
+              style={[styles.categoryTab, activeTab === category && styles.activeCategoryTab]}
               onPress={() => setActiveTab(category)}
             >
-              <Text style={[
-                styles.categoryTabText,
-                activeTab === category && styles.activeCategoryTabText
-              ]}>
+              <Text
+                style={[styles.categoryTabText, activeTab === category && styles.activeCategoryTabText]}
+              >
                 {category}
               </Text>
             </TouchableOpacity>
           ))}
         </View>
-        
+
         <View style={styles.workoutGrid}>
-          {workouts.map((workout, index) => (
-            <TouchableOpacity key={index} style={styles.workoutCard}>
-              <View style={styles.workoutImagePlaceholder}>
-                <Text style={styles.workoutImageText}>{index === 0 ? '🏋️‍♂️' : '💪'}</Text>
-              </View>
-              <Text style={styles.workoutTitle}>{workout.title}</Text>
-              <Text style={styles.workoutMeta}>{workout.duration} • {workout.exercises}</Text>
-              <Text style={styles.lightningIcon}>⚡</Text>
+          {workouts.map((w, idx) => (
+            <TouchableOpacity key={idx} style={styles.workoutCard}>
+              <Image source={w.img} style={styles.workoutImg} resizeMode="cover" />
+              <Text style={styles.workoutTitle}>{w.title}</Text>
+              <Text style={styles.workoutMeta}>
+                {w.duration} • {w.exercises}
+              </Text>
+              <Image source={require("../../assets/images/lightening.png")} style={styles.lightning} />
             </TouchableOpacity>
           ))}
         </View>
 
-        {/* Jest For You */}
+        {/* Just For You */}
         <View style={styles.sectionHeader}>
-          <Text style={styles.sectionTitle}>Jest For You</Text>
+          <Text style={styles.sectionTitle}>Just For You</Text>
           <TouchableOpacity>
             <Text style={styles.viewMore}>View More →</Text>
           </TouchableOpacity>
         </View>
-        
+
         <View style={styles.justForYouList}>
-          {justForYouWorkouts.map((item, index) => (
-            <TouchableOpacity key={index} style={styles.justForYouItem}>
-              <View style={styles.justForYouImagePlaceholder}>
-                <Text style={styles.workoutImageText}>{index === 0 ? '💪' : '🦵'}</Text>
-              </View>
+          {justForYouWorkouts.map((it, i) => (
+            <TouchableOpacity key={i} style={styles.justForYouItem}>
+              <Image source={it.img} style={styles.jfThumb} />
               <View style={styles.justForYouContent}>
-                <Text style={styles.justForYouTitle}>{item.title}</Text>
-                <Text style={styles.justForYouMeta}>{item.duration} • {item.level}</Text>
-                <Text style={styles.doubleLightning}>⚡⚡</Text>
+                <Text style={styles.justForYouTitle}>{it.title}</Text>
+                <Text style={styles.justForYouMeta}>
+                  {it.duration} • {it.level}
+                </Text>
+                <View style={styles.lightningRow}>
+                  <Image source={require("../../assets/images/lightening.png")} style={styles.lightning} />
+                  <Image source={require("../../assets/images/lightening.png")} style={styles.lightning} />
+                </View>
               </View>
             </TouchableOpacity>
           ))}
@@ -752,16 +606,16 @@ export default function FitnessHome() {
             <Text style={styles.viewMore}>View More →</Text>
           </TouchableOpacity>
         </View>
-        
+
         <View style={styles.stretchGrid}>
-          {stretchWorkouts.map((stretch, index) => (
-            <TouchableOpacity key={index} style={styles.stretchCard}>
-              <View style={[
-                styles.stretchImagePlaceholder, 
-                index === 0 ? styles.stretchJumping : styles.stretchKnees
-              ]}>
-                <Text style={styles.stretchTitle}>{stretch.title}</Text>
-                <Text style={styles.stretchReps}>{stretch.reps}</Text>
+          {stretchWorkouts.map((s, i) => (
+            <TouchableOpacity key={i} style={styles.stretchCard}>
+              <View>
+                <Image source={s.img} style={styles.stretchImage} resizeMode="cover" />
+                <View style={styles.stretchOverlay}>
+                  <Text style={styles.stretchTitle}>{s.title}</Text>
+                  <Text style={styles.stretchReps}>{s.reps}</Text>
+                </View>
               </View>
             </TouchableOpacity>
           ))}
